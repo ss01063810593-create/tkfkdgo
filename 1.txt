@@ -1,0 +1,90 @@
+from flask import Flask, render_template_string
+
+app = Flask(__name__)
+
+# ✅ 카카오페이 링크
+KAKAOPAY_LINK = "https://qr.kakaopay.com/FbBtiEm15"
+
+html = f"""
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>후원하기</title>
+
+    <style>
+        body {{
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #1f1f1f, #2c2c2c);
+            color: white;
+            text-align: center;
+        }}
+
+        .container {{
+            margin-top: 100px;
+        }}
+
+        h1 {{
+            font-size: 40px;
+        }}
+
+        p {{
+            color: #ccc;
+        }}
+
+        .btn {{
+            margin-top: 30px;
+            padding: 15px 30px;
+            font-size: 18px;
+            background: #FFEB00;
+            color: black;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+        }}
+
+        .btn:hover {{
+            transform: scale(1.05);
+        }}
+
+        .qr {{
+            margin-top: 40px;
+        }}
+
+        img {{
+            border-radius: 15px;
+        }}
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>💖 후원하기</h1>
+    <p>디스코드 서버를 후원해주세요!</p>
+
+    <a href="{KAKAOPAY_LINK}" target="_blank">
+        <button class="btn">카카오페이로 후원하기</button>
+    </a>
+
+    <div class="qr">
+        <p>또는 QR코드로 후원 👇</p>
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data={KAKAOPAY_LINK}">
+    </div>
+</div>
+
+</body>
+</html>
+"""
+
+@app.route("/")
+def home():
+    return render_template_string(html)
+
+
+# 🔥 Render용 (이거 중요)
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=10000)
